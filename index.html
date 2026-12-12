@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="用 2 分钟完成 30 道直觉量表题，绘制你的 14 维双侧雷达图，定位七宗罪之首、七美德之首与美德—罪性差值。" />
+  <meta name="theme-color" content="#f5f3ef" />
+  <meta property="og:title" content="七宗罪 VS 七美德 · 14维人格倾向测试" />
+  <meta property="og:description" content="30 道直觉量表题 · 14 维双侧雷达图 · 本地秒开无外链分享版" />
+  <meta property="og:type" content="website" />
+  <title>七宗罪 VS 七美德 · 14维人格倾向测试</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./assets/app.css" />
+</head>
+<body class="antialiased selection:bg-[#3e566e]/15 selection:text-[#252930]">
+  <div id="app" class="max-w-2xl mx-auto px-4 sm:px-6 py-7 sm:py-11 min-h-screen flex flex-col">
+    <!-- Minimal Top Bar -->
+    <header class="flex items-center justify-between mb-6">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <span class="w-8 h-8 rounded-full border border-[#dfd9cf] bg-white flex items-center justify-center text-[11px] font-serif-cn font-bold tracking-tight">
+          <span class="text-[#9a5b47]">罪</span><span class="text-[#3e566e]">德</span>
+        </span>
+        <span class="text-sm font-semibold tracking-tight text-[#252930] group-hover:text-[#3e566e] transition">七宗罪 VS 七美德</span>
+      </button>
+
+      <button id="demoResultBtn" type="button" class="text-xs px-3 py-1.5 rounded-full border border-[#dfd9cf] bg-white/90 text-[#5c626b] hover:border-[#3e566e] hover:text-[#252930] transition">
+        查看示例报告
+      </button>
+    </header>
+
+    <!-- Main Views Container -->
+    <main class="flex-1">
+      <!-- VIEW 1: INTRO / LANDING -->
+      <section id="viewIntro" class="fade-in">
+        <div class="paper-card rounded-2xl p-6 sm:p-10 space-y-8">
+          <!-- Title Block -->
+          <div class="text-center space-y-3">
+            <div class="text-[11px] font-medium tracking-[0.16em] uppercase text-[#8e949c]">
+              14维人格倾向测评 · 30题完整版
+            </div>
+
+            <h1 class="font-serif-cn text-3xl sm:text-[38px] font-bold tracking-wide leading-snug text-[#252930]">
+              <span class="text-[#9a5b47]">七宗罪</span>
+              <span class="font-sans text-lg sm:text-xl font-normal text-[#b5b0a8] mx-2.5 align-middle">VS</span>
+              <span class="text-[#3e566e]">七美德</span>
+            </h1>
+
+            <p class="text-[13px] sm:text-sm text-[#5c626b] max-w-md mx-auto leading-relaxed">
+              用 2 分钟完成 30 道直觉量表题，绘制你的 14 维双侧雷达图，定位<span class="text-[#9a5b47] font-medium">七宗罪之首</span>、<span class="text-[#3e566e] font-medium">七美德之首</span>与<span class="text-[#252930] font-medium">美德—罪性差值</span>。
+            </p>
+          </div>
+
+          <!-- Symmetrical Dual Dimension Preview (mirrored pairs) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-xl p-4 sm:p-5 bg-[#faf8f5] border border-[#eae4dc] border-t-2 border-t-[#9a5b47] space-y-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[#9a5b47] tracking-wide">左侧 · 七宗罪</span>
+                <span class="text-[11px] text-[#9e8c84]">感性本能 · 7 维</span>
+              </div>
+              <div class="flex flex-wrap justify-center gap-1.5 pt-0.5">
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#6e4032] border border-[#e8dbd5]">色欲</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#6e4032] border border-[#e8dbd5]">暴食</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#6e4032] border border-[#e8dbd5]">贪婪</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#6e4032] border border-[#e8dbd5]">懒惰</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#6e4032] border border-[#e8dbd5]">暴怒</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#6e4032] border border-[#e8dbd5]">嫉妒</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#6e4032] border border-[#e8dbd5]">傲慢</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl p-4 sm:p-5 bg-[#f7f9fb] border border-[#e2e8ee] border-t-2 border-t-[#3e566e] space-y-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[#3e566e] tracking-wide">右侧 · 七美德</span>
+                <span class="text-[11px] text-[#7c8c9c]">理性克制 · 7 维</span>
+              </div>
+              <div class="flex flex-wrap justify-center gap-1.5 pt-0.5">
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#2e4257] border border-[#d6e0e9]">贞洁</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#2e4257] border border-[#d6e0e9]">节制</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#2e4257] border border-[#d6e0e9]">慷慨</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#2e4257] border border-[#d6e0e9]">勤勉</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#2e4257] border border-[#d6e0e9]">耐心</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#2e4257] border border-[#d6e0e9]">仁爱</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-white text-[#2e4257] border border-[#d6e0e9]">谦卑</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Start CTA & Resume Entry -->
+          <div class="flex flex-col items-center gap-3 pt-1">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 w-full">
+              <button id="startQuizBtn" type="button" class="w-full sm:w-auto sm:min-w-[230px] px-8 py-3 rounded-full font-medium text-sm text-white bg-[#2c3846] hover:bg-[#3e566e] active:scale-[0.99] transition shadow-sm tracking-wide">
+                开始测评（30 题）
+              </button>
+              <button id="resumeQuizBtn" type="button" class="hidden w-full sm:w-auto px-6 py-3 rounded-full font-medium text-sm text-[#3e566e] bg-[#f2f5f8] hover:bg-[#e5ecf3] border border-[#cfd9e2] transition">
+                继续上次测评
+              </button>
+              <button id="viewSavedResultBtn" type="button" class="hidden w-full sm:w-auto px-6 py-3 rounded-full font-medium text-sm text-[#252930] bg-[#f5f3ef] hover:bg-[#eae6df] border border-[#ded9d0] transition">
+                查看上次报告
+              </button>
+            </div>
+            <p class="text-[11px] text-[#9a9690]">纯娱乐向自我探索 · 14 维加权计分 · 请按第一直觉选择</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: QUIZ -->
+      <section id="viewQuiz" class="hidden fade-in">
+        <div class="paper-card rounded-2xl p-5 sm:p-8 space-y-6">
+          <!-- Progress Bar -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span id="quizCounter" class="font-semibold text-[#252930] text-sm tabular-nums">01 / 30</span>
+                <span class="text-[#a19c94]">·</span>
+                <span class="text-[11px] text-[#8e949c]">直觉量表</span>
+              </div>
+              <span id="quizPercent" class="text-[#8e949c] tabular-nums">3%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[#ece8e1] overflow-hidden">
+              <div id="quizProgressBar" class="h-full rounded-full bg-[#3e566e] transition-all duration-300" style="width: 3%"></div>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="py-3 sm:py-5 min-h-[104px] flex items-center">
+            <h2 id="questionText" class="font-serif-cn text-lg sm:text-[22px] font-semibold text-[#252930] leading-relaxed"></h2>
+          </div>
+
+          <!-- 5-Point Likert Options -->
+          <div id="optionsContainer" class="space-y-2.5"></div>
+
+          <!-- Bottom Controls -->
+          <div class="pt-3 flex items-center justify-between border-t border-[#eeeae3]">
+            <button id="prevQuestionBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm text-[#5c626b] hover:text-[#252930] hover:bg-[#f5f3ef] disabled:opacity-30 disabled:pointer-events-none transition">
+              ← 上一题
+            </button>
+            <div class="hidden sm:block text-[11px] text-[#9a9690]">支持键盘 1–5 速答 · ←/→ 翻题</div>
+            <button id="nextQuestionBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[#3e566e] hover:bg-[#f2f5f8] disabled:opacity-30 disabled:pointer-events-none transition">
+              下一题 →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: RESULT REPORT -->
+      <section id="viewResult" class="hidden fade-in space-y-5">
+        <!-- Context Banner (Demo or Shared Link) -->
+        <div id="contextBanner" class="hidden rounded-xl px-4 py-3 bg-[#2c3846] text-[#f5f3ef] flex items-center justify-between gap-3">
+          <span id="contextBannerText" class="text-xs sm:text-sm">当前为示例报告，点击右侧可完成 30 题测试生成你的专属结果。</span>
+          <button id="bannerStartOwnBtn" type="button" class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-full bg-white text-[#252930] hover:bg-[#f5f3ef] transition">
+            我也要测
+          </button>
+        </div>
+
+        <!-- Core Identity + Radar Card -->
+        <div class="paper-card rounded-2xl p-5 sm:p-8 space-y-6">
+          <!-- Archetype Header -->
+          <div class="text-center space-y-2.5 pb-4 border-b border-[#efeae2]">
+            <div id="resultBadge" class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium border"></div>
+            <h2 id="archetypeTitle" class="font-serif-cn text-2xl sm:text-[28px] font-bold tracking-tight text-[#252930]"></h2>
+            <p id="archetypeSubtitle" class="text-xs sm:text-sm text-[#5c626b] max-w-lg mx-auto leading-relaxed"></p>
+          </div>
+
+          <!-- Top Sin / Top Virtue / Balance Metric -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Top Sin -->
+            <div class="rounded-xl p-4 bg-[#faf8f5] border border-[#ebe3dc] border-t-2 border-t-[#9a5b47] flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold tracking-wide text-[#9a5b47]">七宗罪之首</span>
+                <span id="topSinScore" class="text-sm font-bold text-[#9a5b47] tabular-nums"></span>
+              </div>
+              <div class="mt-2.5">
+                <div id="topSinName" class="font-serif-cn text-2xl font-bold text-[#252930]"></div>
+                <div id="topSinTag" class="text-[11px] text-[#8a6f66] mt-1"></div>
+              </div>
+            </div>
+
+            <!-- Top Virtue -->
+            <div class="rounded-xl p-4 bg-[#f7f9fb] border border-[#e1e8ef] border-t-2 border-t-[#3e566e] flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold tracking-wide text-[#3e566e]">七美德之首</span>
+                <span id="topVirtueScore" class="text-sm font-bold text-[#3e566e] tabular-nums"></span>
+              </div>
+              <div class="mt-2.5">
+                <div id="topVirtueName" class="font-serif-cn text-2xl font-bold text-[#252930]"></div>
+                <div id="topVirtueTag" class="text-[11px] text-[#687a8c] mt-1"></div>
+              </div>
+            </div>
+
+            <!-- Virtue - Sin Differential -->
+            <div class="rounded-xl p-4 bg-[#f8f7f4] border border-[#e7e3dc] border-t-2 border-t-[#6f747c] flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold tracking-wide text-[#5c626b]">美德—罪性差值</span>
+                <span id="balanceLabel" class="text-[10px] font-medium px-2 py-0.5 rounded-full border"></span>
+              </div>
+              <div class="mt-2.5">
+                <div id="diffValue" class="text-2xl font-bold tabular-nums"></div>
+                <div id="avgSummary" class="text-[11px] text-[#8e949c] mt-1 tabular-nums"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tug-of-War Balance Bar -->
+          <div class="rounded-xl p-4 bg-[#faf9f6] border border-[#ece8e1] space-y-2">
+            <div class="flex items-center justify-between text-xs font-medium">
+              <span class="text-[#9a5b47]">罪性指数 <strong id="sinAvgText" class="tabular-nums"></strong></span>
+              <span class="text-[#9a9690] text-[11px]">倾向天平</span>
+              <span class="text-[#3e566e]">美德指数 <strong id="virtueAvgText" class="tabular-nums"></strong></span>
+            </div>
+            <div class="relative h-2 rounded-full bg-[#e8e4dd] overflow-hidden flex">
+              <div id="sinRatioBar" class="h-full bg-[#9a5b47] transition-all duration-500" style="width: 50%"></div>
+              <div id="virtueRatioBar" class="h-full bg-[#3e566e] transition-all duration-500" style="width: 50%"></div>
+              <div class="absolute inset-y-0 left-1/2 w-0.5 bg-white -translate-x-1/2"></div>
+            </div>
+            <p class="text-[11px] text-[#9a9690] text-center">指数由 7 维均值 (70%) 与前 2 峰值 (30%) 加权计算</p>
+          </div>
+
+          <!-- 14-Dimension Radar Chart -->
+          <div class="rounded-xl p-3 sm:p-5 bg-white border border-[#eae6df]">
+            <div class="flex items-center justify-between mb-2 px-1">
+              <span class="text-xs font-medium text-[#9a5b47] flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#9a5b47] inline-block"></span> 左侧 · 七宗罪
+              </span>
+              <span class="text-[11px] text-[#9a9690]">14维双侧雷达图</span>
+              <span class="text-xs font-medium text-[#3e566e] flex items-center gap-1.5">
+                右侧 · 七美德 <span class="w-2 h-2 rounded-full bg-[#3e566e] inline-block"></span>
+              </span>
+            </div>
+            <div class="relative h-80 sm:h-96 w-full">
+              <canvas id="radarCanvas"></canvas>
+              <div id="radarFallback" class="hidden absolute inset-0 flex items-center justify-center text-xs text-[#8e949c] text-center px-4">
+                图表组件未能加载，请刷新页面后重试（下方仍可查看全部 14 维数据）。
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+            <button id="downloadCardBtn" type="button" class="px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-white bg-[#2c3846] hover:bg-[#3e566e] transition">
+              保存结果长图
+            </button>
+            <button id="copyShareLinkBtn" type="button" class="px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#3e566e] bg-[#f2f5f8] hover:bg-[#e5ecf3] border border-[#cfd9e2] transition">
+              复制分享链接
+            </button>
+            <button id="copySummaryBtn" type="button" class="px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#252930] bg-[#f5f3ef] hover:bg-[#eae6df] border border-[#ded9d0] transition">
+              复制文字战报
+            </button>
+            <button id="retakeBtn" type="button" class="px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#5c626b] bg-white hover:text-[#252930] hover:border-[#2c3846] border border-[#ded9d0] transition">
+              重新测试
+            </button>
+          </div>
+        </div>
+
+        <!-- Deep Interpretation Card -->
+        <div class="paper-card rounded-2xl p-5 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="font-serif-cn text-base sm:text-lg font-bold text-[#252930]">核心人格解析</h3>
+            <span class="text-xs text-[#9a9690]">点击下方维度可查看详细解读</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-xl p-4 bg-[#faf8f5] border border-[#ebe3dc] space-y-2">
+              <div class="text-xs font-semibold text-[#9a5b47]">暗面主导 · <span id="detailSinTitle"></span></div>
+              <p id="detailSinDesc" class="text-xs sm:text-sm text-[#4f545c] leading-relaxed"></p>
+            </div>
+            <div class="rounded-xl p-4 bg-[#f7f9fb] border border-[#e1e8ef] space-y-2">
+              <div class="text-xs font-semibold text-[#3e566e]">光面主导 · <span id="detailVirtueTitle"></span></div>
+              <p id="detailVirtueDesc" class="text-xs sm:text-sm text-[#4f545c] leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-4 bg-[#f8f7f4] border border-[#eae6df] space-y-1.5">
+            <div class="text-xs font-semibold text-[#252930]">张力与平衡建议</div>
+            <p id="detailSynthesis" class="text-xs sm:text-sm text-[#4f545c] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Full 14-Dimension Breakdown -->
+        <div class="paper-card rounded-2xl p-5 sm:p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif-cn text-base sm:text-lg font-bold text-[#252930]">14维全量得分对照</h3>
+            <div class="inline-flex rounded-full bg-[#f5f3ef] p-1 border border-[#e7e3dc] text-xs">
+              <button id="sortPairedBtn" type="button" class="px-3 py-1 rounded-full bg-[#2c3846] text-white font-medium transition">阵营对照</button>
+              <button id="sortRankBtn" type="button" class="px-3 py-1 rounded-full text-[#5c626b] hover:text-[#252930] transition">高低排序</button>
+            </div>
+          </div>
+
+          <!-- Selected Dimension Inspector -->
+          <div id="dimInspector" class="rounded-xl p-4 bg-[#faf9f6] border border-[#eae6df]">
+            <div class="flex items-center gap-2">
+              <span id="inspectorName" class="text-sm font-bold text-[#252930]"></span>
+              <span id="inspectorSide" class="text-[11px] px-2 py-0.5 rounded-full font-medium"></span>
+              <span id="inspectorScore" class="text-xs font-bold tabular-nums"></span>
+            </div>
+            <p id="inspectorDesc" class="text-xs text-[#5c626b] mt-1.5 leading-relaxed"></p>
+          </div>
+
+          <div id="dimensionBarsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-8 text-center text-[11px] text-[#9a9690]">
+      七宗罪 VS 七美德 · 30题娱乐向人格测试 · 仅供自我探索与趣味分享
+    </footer>
+  </div>
+
+  <!-- Result Card Preview Modal (Friendly for WeChat & Mobile Save) -->
+  <div id="cardModal" class="hidden fixed inset-0 z-50 bg-[#252930]/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-[#e7e3dc] max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-4 py-3 border-b border-[#eeeae3] flex items-center justify-between">
+        <span class="text-xs sm:text-sm font-semibold text-[#252930]">结果长图预览</span>
+        <button id="closeCardModalBtn" type="button" class="text-xs px-2.5 py-1 rounded-full bg-[#f5f3ef] text-[#5c626b] hover:text-[#252930] transition">
+          关闭
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto bg-[#faf9f6] flex-1 flex flex-col items-center gap-3">
+        <img id="cardPreviewImg" alt="七宗罪 VS 七美德 测试结果长图" class="w-full h-auto rounded-xl border border-[#e7e3dc] shadow-sm" />
+        <p class="text-[11px] text-[#8e949c] text-center">微信或手机端可长按上方图片直接保存或发送给好友</p>
+      </div>
+      <div class="px-4 py-3 border-t border-[#eeeae3] flex items-center justify-end gap-2 bg-white">
+        <a id="cardManualDownloadLink" download="七宗罪VS七美德_测试报告.png" class="px-4 py-2 rounded-full text-xs font-medium text-white bg-[#2c3846] hover:bg-[#3e566e] transition cursor-pointer">
+          下载 PNG 图片
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-[#2c3846] text-xs sm:text-sm text-white shadow-lg"></div>
+
+  <script src="./assets/chart.umd.min.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
