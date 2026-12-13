@@ -190,6 +190,7 @@
     resultBadge: document.getElementById('resultBadge'),
     archetypeTitle: document.getElementById('archetypeTitle'),
     archetypeSubtitle: document.getElementById('archetypeSubtitle'),
+    archetypeEpigram: document.getElementById('archetypeEpigram'),
     topSinName: document.getElementById('topSinName'),
     topSinScore: document.getElementById('topSinScore'),
     topSinTag: document.getElementById('topSinTag'),
@@ -431,6 +432,44 @@
     }, 190);
   }
 
+  const EPIGRAM_MATRIX = {
+    sloth: {
+      virtue: '你总是很清醒，却往往在真正迈出那一步前悄悄停住。',
+      balanced: '你总是很清醒，却往往无力改变。',
+      sin: '你把所有道理都看透了，却还是宁愿把明天交给运气。'
+    },
+    pride: {
+      virtue: '你习惯把体面留给世界，却始终学不会在最亲近的人面前示弱。',
+      balanced: '你看穿了大多数人的平庸，却偶尔也被自己的高标准困在原地。',
+      sin: '你从不肯轻易低头，即使心里早已知道那只是一场无谓的僵持。'
+    },
+    envy: {
+      virtue: '你真心替别人鼓过掌，却还是会在安静下来时反复丈量自己的落差。',
+      balanced: '你明明知道不必和任何人赛跑，目光却总忍不住停在更亮的地方。',
+      sin: '你比谁都清楚比较只会带来消耗，却依然放不下那一点隐秘的不甘。'
+    },
+    wrath: {
+      virtue: '你替所有人守住了体面与克制，却总在深夜替自己咽下没发出来的火。',
+      balanced: '你总在忍无可忍的边缘才露出锋芒，事后却又比谁都先替别人找借口。',
+      sin: '你厌恶一切虚伪与敷衍，却也常在话说出口的那一刻，替锋芒买单。'
+    },
+    greed: {
+      virtue: '你以为自己只是在攒够安全感，却在不知不觉间连松一口气都成了奢侈。',
+      balanced: '你总说“再多一点就够了”，却从没真正停下来确认自己已经拥有了什么。',
+      sin: '你很清楚欲望没有尽头，却还是忍不住想把每一次机会都攥进手心。'
+    },
+    gluttony: {
+      virtue: '你平时把自己管得太紧，才不得不用偶尔的放纵来证明自己还活着。',
+      balanced: '你明明知道放纵之后只剩空虚，却还是抵挡不住那一刻触手可及的安慰。',
+      sin: '你太懂得如何即刻取悦自己，却往往在热闹散去后才想起克制。'
+    },
+    lust: {
+      virtue: '你比谁都守得住底线，却也比谁都在心里反复演练过失控的瞬间。',
+      balanced: '你总能一眼看穿心动的保质期，却还是愿意为了那一点炽热飞蛾扑火。',
+      sin: '你明知热烈往往伴随着风险，却依然不肯用平淡去交换安稳。'
+    }
+  };
+
   function computeResultFromScores(scores) {
     const sortedSins = SIN_IDS.slice().sort((a, b) => scores[b] - scores[a]);
     const sortedVirtues = VIRTUE_IDS.slice().sort((a, b) => scores[b] - scores[a]);
@@ -460,10 +499,15 @@
       badgeClass: '',
       title: '',
       subtitle: '',
+      epigram: '',
       balanceTag: '',
       balanceClass: '',
       synthesis: ''
     };
+
+    const epigramTier = diff >= 5 ? 'virtue' : diff <= -5 ? 'sin' : 'balanced';
+    const sinEpigrams = EPIGRAM_MATRIX[topSinId] || EPIGRAM_MATRIX.sloth;
+    archetype.epigram = sinEpigrams[epigramTier];
 
     if (diff >= 15) {
       archetype.badge = '守序克制阵营';
@@ -605,6 +649,7 @@
     el.resultBadge.className = `inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium border ${res.archetype.badgeClass}`;
     el.archetypeTitle.textContent = res.archetype.title;
     el.archetypeSubtitle.textContent = res.archetype.subtitle;
+    el.archetypeEpigram.textContent = `「${res.archetype.epigram}」`;
 
     const topSin = DIMENSIONS[res.topSinId];
     el.topSinName.textContent = formatTopTieNames(res.topSinIds);
@@ -942,6 +987,7 @@
     const text = [
       '【七宗罪 VS 七美德 · 14维测试结果】',
       `· 人格阵营：${res.archetype.badge} · ${res.archetype.title}`,
+      `· 灵魂判词：「${res.archetype.epigram}」`,
       `· 七宗罪之首：${formatTopTieNames(res.topSinIds)}（${res.scores[res.topSinId]}%）`,
       `· 七美德之首：${formatTopTieNames(res.topVirtueIds)}（${res.scores[res.topVirtueId]}%）`,
       `· 美德—罪性差值：${diffStr}（美德指数 ${res.virtueAvg} vs 罪性指数 ${res.sinAvg}）`,
@@ -1016,7 +1062,7 @@
     const descLines = wrapChineseText(measureCtx, res.archetype.synthesis, w - 188);
 
     const lineHeight = 31;
-    const descBoxTop = 908;
+    const descBoxTop = 944;
     const descBoxHeight = Math.max(176, 98 + descLines.length * lineHeight);
     const footerY = descBoxTop + descBoxHeight + 36;
     const h = footerY + 56;
@@ -1049,6 +1095,14 @@
     ctx.font = '500 19px Inter, PingFang SC, Microsoft YaHei, sans-serif';
     ctx.fillText(`${res.archetype.badge}  |  ${res.archetype.balanceTag}`, w / 2, 186);
 
+    const epigramText = `「${res.archetype.epigram}」`;
+    ctx.fillStyle = '#4a525d';
+    ctx.font = '600 20px "Noto Serif SC", Songti SC, PingFang SC, serif';
+    if (ctx.measureText(epigramText).width > w - 140) {
+      ctx.font = '600 18px "Noto Serif SC", Songti SC, PingFang SC, serif';
+    }
+    ctx.fillText(epigramText, w / 2, 228);
+
     const sinLabel = formatTopTieNames(res.topSinIds);
     const virtueLabel = formatTopTieNames(res.topVirtueIds);
     const boxes = [
@@ -1059,7 +1113,7 @@
 
     boxes.forEach((b, i) => {
       const bx = 66 + i * 264;
-      const by = 222;
+      const by = 258;
       const bw = 240;
       const bh = 108;
       ctx.fillStyle = b.bg;
@@ -1083,7 +1137,7 @@
     const offscreen = renderOffscreenRadar(res.scores);
     if (offscreen) {
       try {
-        ctx.drawImage(offscreen.canvas, (w - 536) / 2, 354, 536, 536);
+        ctx.drawImage(offscreen.canvas, (w - 536) / 2, 390, 536, 536);
       } finally {
         offscreen.destroy();
       }
